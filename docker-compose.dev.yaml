@@ -1,0 +1,67 @@
+version: "3.9"
+services:
+  database:
+    image: postgres:17
+    restart: always
+    shm_size: 128mb
+    container_name: node-base-database
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env.development
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  backend:
+    build:
+      context: .
+      dockerfile: ./docker/backend.Dockerfile
+    container_name: node-base-backend
+    env_file:
+      - .env.development
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    depends_on:
+      - database
+    networks:
+      - backend_bridge
+      - proxy_bridge
+  frontend:
+    build:
+      context: .
+      dockerfile: ./docker/frontend.Dockerfile
+    container_name: node-base-frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - proxy_bridge
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: setup_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80" # chỉ mở HTTP
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      backend:
+        condition: service_started
+      frontend:
+        condition: service_started
+    networks: [proxy_bridge]
+volumes:
+  postgres_data:
+networks:
+  backend_bridge:
+  proxy_bridge:

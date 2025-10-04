@@ -1,0 +1,73 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+.out/
+.next/
+.nuxt/
+.cache/
+tmp/
+temp/
+
+# Logs
+logs
+*.log
+*.log.*
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Environment files
+.env
+.env.*.local
+.env.development
+.env.production
+.env.development.local
+.env.production.local
+.env.test.local
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+docker-data/
+.dockerignore
+
+# Frontend specific
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Backend specific
+backend/node_modules/
+backend/dist/
+
+# Nginx configs (if sensitive)
+nginx_conf.d/*.conf
+
+# Coverage & test
+coverage/
+*.lcov
+.nyc_output
+
+# Lock files (optional nếu bạn không muốn commit)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Misc
+*.tgz
+*.tar.gz
+*.zip
